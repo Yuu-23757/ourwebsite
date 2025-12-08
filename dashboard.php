@@ -6,10 +6,7 @@ if(!isset($_SESSION["username"])){
 }
 
 $dataFile = "data.json";
-
-
 $data = file_exists($dataFile) ? json_decode(file_get_contents($dataFile), true) : [];
-
 
 if(isset($_GET["delete_index"])){
     $index = (int)$_GET["delete_index"];
@@ -21,10 +18,8 @@ if(isset($_GET["delete_index"])){
     }
 }
 
-
 $editIndex = isset($_GET["edit_index"]) ? (int)$_GET["edit_index"] : null;
 $editProfile = $editIndex !== null && isset($data[$editIndex]) ? $data[$editIndex] : null;
-
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
     $name = trim($_POST["name"]);
@@ -33,12 +28,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $index = isset($_POST["index"]) ? (int)$_POST["index"] : null;
 
     if($index !== null && isset($data[$index]) && $data[$index]["username"] === $_SESSION["username"]){
-        
         $data[$index]["name"] = $name;
         $data[$index]["position"] = $position;
         $data[$index]["department"] = $department;
     } else {
-        
         $data[] = [
             "username" => $_SESSION["username"],
             "name" => $name,
@@ -52,7 +45,6 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     exit;
 }
 
-
 $name = $editProfile["name"] ?? "";
 $position = $editProfile["position"] ?? "";
 $department = $editProfile["department"] ?? "";
@@ -61,8 +53,67 @@ $indexValue = $editIndex !== null ? $editIndex : "";
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>Employee Profile</title>
+<meta charset="UTF-8">
+<title>Employee Profile</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #87CEEB;
+    padding: 20px;
+    text-align: center;
+}
+h1, h2 {
+    color: #333;
+    text-align: center;
+    font-weight: bold;
+}
+form {
+    display: inline-block;
+    text-align: left;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: white;
+}
+table th, table td {
+    border: 1px solid #aaa;
+    padding: 8px;
+    text-align: center;
+}
+a {
+    text-decoration: none;
+    color: blue;
+}
+a:hover {
+    text-decoration: underline;
+}
+button {
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background: darkgreen;
+}
+.logout {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 12px;
+    background: red;
+    color: white;
+    text-decoration: none;
+}
+.logout:hover {
+    background: darkred;
+}
+</style>
 </head>
 <body>
 
@@ -72,14 +123,14 @@ $indexValue = $editIndex !== null ? $editIndex : "";
 
 <form method="POST" action="dashboard.php">
     <input type="hidden" name="index" value="<?php echo $indexValue; ?>">
-    Name: <input type="text" name="name" value="<?php echo htmlspecialchars($name); ?>" required><br>
-    Position: <input type="text" name="position" value="<?php echo htmlspecialchars($position); ?>" required><br>
-    Department: <input type="text" name="department" value="<?php echo htmlspecialchars($department); ?>" required><br>
+    Name: <input type="text" name="name" value="<?php echo htmlspecialchars($name); ?>" required>
+    Position: <input type="text" name="position" value="<?php echo htmlspecialchars($position); ?>" required>
+    Department: <input type="text" name="department" value="<?php echo htmlspecialchars($department); ?>" required>
     <button type="submit"><?php echo $editProfile ? "Update Profile" : "Add Profile"; ?></button>
 </form>
 
 <h2>Your Profiles</h2>
-<table border="1" style="margin-top:10px;">
+<table>
 <tr>
     <th>Name</th>
     <th>Position</th>
@@ -102,7 +153,7 @@ $indexValue = $editIndex !== null ? $editIndex : "";
 </table>
 
 <h2>All Employees</h2>
-<table border="1" style="margin-top:10px;">
+<table>
 <tr>
     <th>Username</th>
     <th>Name</th>
@@ -119,7 +170,7 @@ $indexValue = $editIndex !== null ? $editIndex : "";
 <?php endforeach; ?>
 </table>
 
-<br>
-<a href="logout.php">Logout</a>
+<a href="logout.php" class="logout">Logout</a>
+
 </body>
 </html>
