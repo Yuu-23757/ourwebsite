@@ -27,11 +27,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $department = trim($_POST["department"]);
     $index = isset($_POST["index"]) ? (int)$_POST["index"] : null;
 
-    if($index !== null && isset($data[$index]) && $data[$index]["username"] === $_SESSION["username"]){
-        $data[$index]["name"] = $name;
-        $data[$index]["position"] = $position;
-        $data[$index]["department"] = $department;
-    } else {
+    {
         $data[] = [
             "username" => $_SESSION["username"],
             "name" => $name,
